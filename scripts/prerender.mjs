@@ -11,11 +11,11 @@ if (!html.includes('<!--app-->')) throw new Error('marcador <!--app--> não enco
 await writeFile(file, html.replace('<!--app-->', render()));
 
 // Endereço público do site. Os arquivos fonte usam o do GitHub Pages; aqui ele é trocado
-// pelo do lugar onde o build está rodando. SITE_URL no ambiente tem prioridade
-// (use para o domínio próprio); no Vercel vale o domínio de produção do projeto.
+// pelo do lugar onde o build está rodando. No Vercel vale o domínio oficial, donlavie.com.br.
+// SITE_URL no ambiente tem prioridade sobre os dois.
 const PADRAO = 'https://clouddios.github.io/donlavie/';
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = (process.env.SITE_URL || (vercel ? `https://${vercel}/` : PADRAO)).replace(/\/?$/, '/');
+const DOMINIO = 'https://donlavie.com.br/';
+const site = (process.env.SITE_URL || (process.env.VERCEL ? DOMINIO : PADRAO)).replace(/\/?$/, '/');
 if (site !== PADRAO) {
   for (const f of ['dist/index.html', 'dist/sitemap.xml', 'dist/robots.txt', 'dist/llms.txt']) {
     await writeFile(f, (await readFile(f, 'utf8')).replaceAll(PADRAO, site));

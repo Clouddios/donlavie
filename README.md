@@ -82,11 +82,19 @@ O mesmo código publica em dois lugares, sem mudar nada entre um e outro.
 - **GitHub Pages** (`https://clouddios.github.io/donlavie/`): o workflow `.github/workflows/deploy.yml` publica a cada push na `main`.
 - **Vercel:** em vercel.com → *Add New… → Project* → importe o repositório `Clouddios/donlavie`. O Vercel reconhece o Vite sozinho (build `npm run build`, saída `dist`); não precisa mudar nenhum campo nem criar variável. A cada push na `main` ele publica de novo, e cada branch ganha um link de prévia.
 
-Como o build se adapta: no Vercel existe a variável `VERCEL=1`, e aí o site passa a morar na raiz (`base: '/'` em `vite.config.ts`). Depois do build, `scripts/prerender.mjs` troca o endereço do GitHub Pages pelo endereço de produção do projeto no Vercel em `index.html` (canonical, prévia de link, JSON-LD), `sitemap.xml`, `robots.txt` e `llms.txt`.
+Como o build se adapta: no Vercel existe a variável `VERCEL=1`, e aí o site passa a morar na raiz (`base: '/'` em `vite.config.ts`). Depois do build, `scripts/prerender.mjs` troca o endereço do GitHub Pages pelo domínio oficial, `https://donlavie.com.br/`, em `index.html` (canonical, prévia de link, JSON-LD), `sitemap.xml`, `robots.txt` e `llms.txt`.
 
-### Domínio próprio
+### Domínio donlavie.com.br (Registro.br)
 
-No Vercel: *Settings → Domains* → adicione o domínio. Depois crie a variável de ambiente `SITE_URL` com o endereço completo (ex.: `https://www.donlavie.com.br`) e publique de novo, para a prévia de link e o Google usarem o domínio certo.
+1. No Vercel, em *Settings → Domains* do projeto, adicione `donlavie.com.br` e `www.donlavie.com.br` (deixe o `www` redirecionando para o `donlavie.com.br`).
+2. No painel do Registro.br, em *DNS → Editar zona* (modo "DNS do Registro.br"), crie os registros que o Vercel mostrar na tela de Domains. Normalmente são:
+   - tipo **A**, nome vazio (`donlavie.com.br`), apontando para o IP indicado pelo Vercel;
+   - tipo **CNAME**, nome `www`, apontando para o endereço `…vercel-dns.com` indicado pelo Vercel.
+3. Espere a propagação (de minutos a algumas horas). O Vercel emite o certificado HTTPS sozinho quando o domínio passar a apontar para ele.
+
+Prefira editar a zona no Registro.br a trocar os servidores DNS para os do Vercel: assim registros que já existam (por exemplo, de e-mail) continuam funcionando.
+
+O endereço oficial fica em `DOMINIO`, no `scripts/prerender.mjs`. Para usar outro sem mexer no código, crie a variável `SITE_URL` no Vercel.
 
 ## SEO e compartilhamento
 
