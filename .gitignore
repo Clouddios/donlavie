@@ -10,3 +10,5 @@ dist/
 dist-ssr/
 .superpowers/
 .taste-skill/
+.vercel
+.env*
