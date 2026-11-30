@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Don La Vie · vídeo</title>
+<style>
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url(fontes/newsreader/newsreader-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(fontes/newsreader/newsreader-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;src:url(fontes/manrope/manrope-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Assinatura';src:url(fontes/assinatura.woff2) format('woff2')}
+:root{
+  --tinta:#1B1512;--creme:#F3ECE2;--papel:#EADFD0;--vinho:#7A1F2B;--rosa:#E7B7AE;--suave:#4F433B;
+  --serif:'Newsreader',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--tinta);overflow:hidden}
+#palco{position:relative;overflow:hidden;background:var(--creme);font-family:var(--sans);color:var(--tinta);-webkit-font-smoothing:antialiased}
+.cena{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fundo{position:absolute;inset:0}
+
+/* títulos: cada linha sobe de trás de uma máscara */
+.titulo{font-family:var(--serif);font-weight:450;letter-spacing:-.025em;line-height:1.02}
+.titulo em{font-style:italic;color:var(--vinho);font-weight:400}
+.linha{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.linha>span{display:inline-block;will-change:transform}
+.rotulo{font:600 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.rotulo b{color:var(--vinho);font-weight:700}
+
+/* navegador */
+.nav-mock{width:1440px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 60px 120px -40px rgba(27,21,18,.45),0 0 0 1px rgba(27,21,18,.08)}
+.nav-mock .barra{height:52px;display:flex;align-items:center;gap:9px;padding:0 22px;background:#FBF8F3;border-bottom:1px solid rgba(27,21,18,.08)}
+.nav-mock .barra i{width:12px;height:12px;border-radius:50%;background:rgba(27,21,18,.16)}
+.nav-mock .url{position:absolute;left:50%;transform:translateX(-50%);height:32px;min-width:380px;padding:0 18px;border-radius:9px;background:rgba(27,21,18,.06);display:flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1 var(--sans);color:var(--suave)}
+.nav-mock .url svg{opacity:.6}
+.nav-mock.escuro{background:#15100E;box-shadow:0 60px 120px -40px rgba(0,0,0,.7),0 0 0 1px rgba(243,236,226,.1)}
+.nav-mock.escuro .barra{background:#211A17;border-color:rgba(243,236,226,.08)}
+.nav-mock.escuro .barra i{background:rgba(243,236,226,.2)}
+.nav-mock.escuro .url{background:rgba(243,236,226,.08);color:#CDBFB0}
+.nav-mock .barra{position:relative}
+iframe{border:0;display:block;background:var(--creme)}
+
+/* celular */
+.cel{width:414px;height:868px;padding:12px;border-radius:62px;background:#1B1512;box-shadow:0 60px 110px -30px rgba(27,21,18,.55),inset 0 0 0 2px #3a302b}
+.tela{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:var(--creme)}
+.status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font:600 16px/1 -apple-system,'Helvetica Neue',sans-serif;color:var(--tinta);background:var(--creme)}
+.status .ic{display:flex;gap:6px;align-items:center}
+.ilha{position:absolute;top:11px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000;z-index:5}
+.toque{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(27,21,18,.22);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;z-index:8}
+.cursor{position:absolute;width:30px;height:30px;z-index:9;opacity:0}
+
+/* WhatsApp (tela simplificada) */
+.wa{position:absolute;inset:0;background:#EFE7DE;font-family:-apple-system,'Helvetica Neue',sans-serif;z-index:4;display:flex;flex-direction:column}
+.wa .wa-status{height:50px;background:#F6F5F3;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-weight:600;font-size:16px;color:#111}
+.wa .wa-topo{height:64px;background:#F6F5F3;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.07)}
+.wa .wa-av{width:40px;height:40px;border-radius:50%;background:var(--vinho);display:grid;place-items:center}
+.wa .wa-av img{width:24px}
+.wa .wa-nome{font-size:17px;font-weight:600;color:#111}
+.wa .wa-sub{font-size:13px;color:#667781;margin-top:2px}
+.wa .wa-chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px;gap:8px}
+.wa .wa-dia{align-self:center;font-size:12.5px;color:#54656F;background:#fff;padding:5px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13);margin-bottom:auto;margin-top:6px}
+.wa .wa-bolha{align-self:flex-end;max-width:290px;background:#D9FDD3;border-radius:12px 4px 12px 12px;padding:8px 10px 6px 12px;font-size:16px;line-height:1.35;color:#111;box-shadow:0 1px .5px rgba(0,0,0,.13);transform-origin:100% 100%}
+.wa .wa-hora{display:block;text-align:right;font-size:11.5px;color:#667781;margin-top:2px}
+.wa .wa-hora b{color:#53BDEB;font-weight:600;letter-spacing:-.2em;margin-left:4px}
+.wa .wa-base{display:flex;align-items:flex-end;gap:8px;padding:8px 10px 30px;background:#F6F5F3}
+.wa .wa-campo{flex:1;background:#fff;border-radius:22px;padding:10px 16px;font-size:16px;line-height:1.35;color:#111;min-height:44px;border:1px solid rgba(0,0,0,.06)}
+.wa .wa-campo.vazio{color:#8696A0}
+.wa .wa-env{width:46px;height:46px;border-radius:50%;background:#1DAA61;display:grid;place-items:center;flex:none}
+
+.cortina{position:absolute;left:0;right:0;top:0;bottom:0;will-change:transform}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script type="module" src="comp.js"></script>
+</body>
+</html>

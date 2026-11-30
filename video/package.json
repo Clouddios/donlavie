@@ -1,0 +1,15 @@
+{
+  "name": "donlavie-video",
+  "version": "1.0.0",
+  "description": "Vídeo de apresentação do site Don La Vie",
+  "scripts": {
+    "trilha": "node src/trilha.mjs 25 saida/trilha-16x9.wav && node src/trilha.mjs 15 saida/trilha-9x16.wav",
+    "16x9": "node render.mjs 16x9",
+    "9x16": "node render.mjs 9x16"
+  },
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "private": true
+}

@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "newsreader",
+        "files": [
+          "video/src/comp.html"
+        ],
+        "createdAt": "2026-11-30T17:42:47.402Z",
+        "reason": "Claude: vídeo usa as fontes do site (Newsreader/Manrope/Mrs Saint Delafield com outro nome de família) e fonte de sistema só na tela simulada do WhatsApp"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "manrope",
+        "files": [
+          "video/src/comp.html"
+        ],
+        "createdAt": "2026-11-30T17:42:47.414Z",
+        "reason": "Claude: vídeo usa as fontes do site (Newsreader/Manrope/Mrs Saint Delafield com outro nome de família) e fonte de sistema só na tela simulada do WhatsApp"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "assinatura",
+        "files": [
+          "video/src/comp.html"
+        ],
+        "createdAt": "2026-11-30T17:42:47.426Z",
+        "reason": "Claude: vídeo usa as fontes do site (Newsreader/Manrope/Mrs Saint Delafield com outro nome de família) e fonte de sistema só na tela simulada do WhatsApp"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "helvetica neue",
+        "files": [
+          "video/src/comp.html"
+        ],
+        "createdAt": "2026-11-30T17:42:47.438Z",
+        "reason": "Claude: vídeo usa as fontes do site (Newsreader/Manrope/Mrs Saint Delafield com outro nome de família) e fonte de sistema só na tela simulada do WhatsApp"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "assinatura",
+        "files": [
+          "video/src/comp.js"
+        ],
+        "createdAt": "2026-11-30T17:45:04.496Z",
+        "reason": "Claude: é a Mrs Saint Delafield do site (assinatura do Don), servida com outro nome de família"
+      }
+    ]
+  }
+}
