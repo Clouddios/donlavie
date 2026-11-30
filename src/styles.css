@@ -1,4 +1,4 @@
-/* Don La Vié — Revista
+/* Don La Vie — Revista
    Papel creme, tinta preta e vinho. Títulos enormes em serifada, fotos como editorial. */
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
@@ -96,7 +96,7 @@ p{text-wrap:pretty}
 .nav--rolou,.nav--aberto{background:var(--nav-fundo);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--linha)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;min-height:76px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
-.marca img{height:46px;width:auto}
+.marca img{height:52px;width:auto}
 .marca-clara{display:none}
 :root[data-theme="dark"] .marca-escura{display:none}
 :root[data-theme="dark"] .marca-clara{display:block}
@@ -254,12 +254,12 @@ p{text-wrap:pretty}
 .fecho{background:var(--vinho);color:var(--creme);text-align:center;padding-block:clamp(90px,12vw,170px)}
 .fecho :focus-visible{outline-color:var(--creme)}
 .fecho h2{font-style:italic;font-weight:400;font-size:clamp(5rem,17vw,16rem);line-height:.84;letter-spacing:-.055em}
-.fecho-coroa{width:clamp(96px,10vw,140px);height:auto;margin:0 auto clamp(18px,2vw,28px)}
+.fecho-simbolo{width:clamp(72px,7vw,104px);height:auto;margin:0 auto clamp(18px,2vw,28px)}
 .fecho p{margin:28px auto 34px;max-width:38ch;color:#f0d6d2}
 .rodape{background:var(--tinta);color:#cdbfb1;padding:36px 0 44px;font-size:.92rem}
 .rodape :focus-visible{outline-color:var(--rosa)}
 .rodape-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
-.rodape-logo{width:min(220px,60vw);height:auto}
+.rodape-logo{width:min(180px,50vw);height:auto}
 .rodape-in > div{display:flex;flex-wrap:wrap;gap:8px 26px}
 .rodape a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
 .rodape a:hover{color:var(--creme)}
@@ -345,7 +345,7 @@ p{text-wrap:pretty}
   .rodape{padding-bottom:100px}
 }
 @media(max-width:600px){
-  .marca img{height:38px}
+  .marca img{height:44px}
   body{font-size:1rem}
   .hero h1{font-size:clamp(2.9rem,14.5vw,4.6rem)}
   .nota-google{right:-6px;padding:10px 12px}

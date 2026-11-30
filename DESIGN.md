@@ -1,5 +1,5 @@
 ---
-name: Don La Vié
+name: Don La Vie
 description: "Espelho de Camarim: sala preta, dourado só onde há luz."
 colors:
   preto: "#0A0908"
@@ -116,7 +116,7 @@ components:
     rounded: "{rounded.embed}"
 ---
 
-# Design System: Don La Vié
+# Design System: Don La Vie
 
 ## Overview
 

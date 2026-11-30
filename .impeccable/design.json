@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-13T18:11:53Z",
-  "title": "Design System: Don La Vié",
+  "title": "Design System: Don La Vie",
   "extensions": {
     "colorMeta": {
       "preto": {
@@ -300,7 +300,7 @@
       "kind": "nav",
       "refersTo": "botao-nav-agendar",
       "description": "Barra fixa no estado rolado: preto translúcido, fio dourado, nome em didone e links que acendem.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-nome\">Don La Vié</span><div class=\"ds-nav-links\"><a href=\"#\">Serviços</a><a href=\"#\">Trabalhos</a><a href=\"#\">O salão</a><a href=\"#\">Contato</a><a class=\"ds-nav-cta\" href=\"#\">Agendar</a></div></nav>",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-nome\">Don La Vie</span><div class=\"ds-nav-links\"><a href=\"#\">Serviços</a><a href=\"#\">Trabalhos</a><a href=\"#\">O salão</a><a href=\"#\">Contato</a><a class=\"ds-nav-cta\" href=\"#\">Agendar</a></div></nav>",
       "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 14px 32px; background: rgba(10,9,8,.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); font-family: var(--texto); } .ds-nav-nome { font-family: var(--display); font-size: 1.5rem; font-weight: 500; letter-spacing: -.01em; color: var(--luz); white-space: nowrap; } .ds-nav-links { display: flex; align-items: center; gap: 32px; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; color: var(--suave); text-decoration: none; transition: color .3s var(--ease), background-color .3s var(--ease); } .ds-nav-links a:hover { color: var(--luz-alta); } .ds-nav-links a:focus-visible { outline: 2px solid var(--luz-alta); outline-offset: 4px; border-radius: 4px; } .ds-nav-links .ds-nav-cta { padding: 0 22px; border-radius: 999px; border: 1px solid var(--ouro); color: var(--luz); font-weight: 500; } .ds-nav-links .ds-nav-cta:hover { background: var(--ouro); color: var(--preto); }"
     },
     {

@@ -1,6 +1,6 @@
-# Don La Vié — Landing Page
+# Don La Vie — Landing Page
 
-Site institucional do salão Don La Vié (Sorocaba Shopping, Sorocaba/SP).
+Site institucional do salão Don La Vie (Sorocaba Shopping, Sorocaba/SP).
 
 ## Estrutura
 
@@ -22,14 +22,15 @@ donlavie/
 
 ### Onde a marca aparece
 
-| Arquivo gerado | Origem | Uso |
-|---|---|---|
-| `logo-escuro.png` | `marca/logo-horizontal.png` com o texto na cor da tinta | menu, tema claro |
-| `logo-claro.png` | `marca/logo-horizontal.png` | menu, tema escuro |
-| `logo-grande.png` | `marca/logo-grande.png` | rodapé |
-| `coroa.png` | `marca/coroa.png` | fecho ("Vem.") |
-| `favicon.png`, `apple-touch-icon.png`, `icone-512.png` | coroa centralizada | aba do navegador, tela inicial do celular, logo no JSON-LD |
-| `share.jpg` | fachada escurecida + `marca/logo-grande.png` | prévia ao compartilhar no WhatsApp/Instagram |
+Logo atual: **Don La Vie Visagismo** (novembro/2026). O original (JPG preto sobre branco) fica em `assets/img/marca/2026-11-visagismo/logo-original.jpg`. Para gerar as versões transparentes, rode `node scripts/marca-visagismo.mjs` e depois `npm run images`. O logo anterior, com a coroa dourada, continua guardado em `assets/img/marca/`, sem uso no site.
+
+| Arquivo em `public/img` | Uso |
+|---|---|
+| `logo-escuro.png` | menu, tema claro |
+| `logo-claro.png` | menu no tema escuro, rodapé |
+| `simbolo-claro.png` (os três "D") | fecho ("Vem.") |
+| `favicon.png`, `apple-touch-icon.png`, `icone-512.png` | símbolo creme sobre fundo escuro: aba do navegador, tela inicial do celular, logo no JSON-LD |
+| `share.jpg` | fachada escurecida com o logo por cima: prévia ao compartilhar no WhatsApp/Instagram |
 
 ## Rodando localmente
 

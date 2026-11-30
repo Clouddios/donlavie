@@ -8,8 +8,8 @@ export const img = (nome: string) => `${BASE}img/${nome}`;
 export const WHATSAPP = '5515988245917';
 export const waLink = (servicos: string[] = []) => {
   const msg = servicos.length
-    ? `Olá! Quero agendar no Don La Vié: ${listar(servicos)}.`
-    : 'Olá! Quero agendar um horário no Don La Vié.';
+    ? `Olá! Quero agendar no Don La Vie: ${listar(servicos)}.`
+    : 'Olá! Quero agendar um horário no Don La Vie.';
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 };
 export const listar = (nomes: string[]) =>
@@ -30,7 +30,7 @@ export const servicos = [
 // O salão trabalha só com mega hair de fita adesiva (confirmado pelo cliente em 30/11/2026).
 export const megaHair = {
   foto: 'metodo-1.webp',
-  texto: 'Mega hair é o alongamento que soma comprimento e volume ao seu cabelo. No Don La Vié ele é aplicado com fita adesiva: faixas finas de cabelo presas rente à raiz, que ficam planas, leves e escondidas entre os fios.',
+  texto: 'Mega hair é o alongamento que soma comprimento e volume ao seu cabelo. No Don La Vie ele é aplicado com fita adesiva: faixas finas de cabelo presas rente à raiz, que ficam planas, leves e escondidas entre os fios.',
   // PROVISÓRIO: descrição geral da técnica; o salão deve revisar.
   pontos: [
     { titulo: 'Avaliação', texto: 'Escolhemos juntos a cor, o comprimento e a quantidade de cabelo.' },
@@ -54,7 +54,7 @@ export const trabalhos = [
 export const don = {
   // PROVISÓRIO: frase e biografia montadas a partir das legendas do Instagram dele.
   frase: 'Todo cabelo começa pelo seu rosto.',
-  bio: 'Don Alexandre é dono do Don La Vié e o cabeleireiro principal da casa. Ele conduz cada atendimento pelo visagismo: olha o formato do rosto, o tom de pele e a sua rotina antes de decidir corte e cor.',
+  bio: 'Don Alexandre é dono do Don La Vie e o cabeleireiro principal da casa. Ele conduz cada atendimento pelo visagismo: olha o formato do rosto, o tom de pele e a sua rotina antes de decidir corte e cor.',
   fatos: [
     { valor: '27 anos', texto: 'trabalhando com cor' },
     { valor: 'Visagista', texto: 'formado no método Claude Juillard' },

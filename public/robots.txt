@@ -1,4 +1,4 @@
-# Don La Vié — todos os buscadores e assistentes de IA podem ler o site.
+# Don La Vie — todos os buscadores e assistentes de IA podem ler o site.
 User-agent: *
 Allow: /
 

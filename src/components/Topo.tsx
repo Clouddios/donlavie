@@ -49,9 +49,9 @@ export function Nav() {
   return (
     <nav className={`nav${rolou ? ' nav--rolou' : ''}${aberto ? ' nav--aberto' : ''}`} aria-label="Principal">
       <div className="wrap nav-in">
-        <a href="#inicio" className="marca" aria-label="Don La Vié, voltar ao início">
-          <img className="marca-escura" src={img('logo-escuro.png')} alt="" width={482} height={90} />
-          <img className="marca-clara" src={img('logo-claro.png')} alt="" width={482} height={90} />
+        <a href="#inicio" className="marca" aria-label="Don La Vie, voltar ao início">
+          <img className="marca-escura" src={img('logo-escuro.png')} alt="" width={524} height={247} />
+          <img className="marca-clara" src={img('logo-claro.png')} alt="" width={524} height={247} />
         </a>
         <div className="nav-links" id="nav-links">
           {LINKS.map(([h, t]) => <a key={h} href={h} onClick={() => setAberto(false)}>{t}</a>)}
@@ -94,7 +94,7 @@ export function Hero() {
           </motion.div>
           <div className="colagem">
             <motion.div className="colagem-grande" initial={{ clipPath: 'inset(0 0 100% 0 round 6px)' }} animate={{ clipPath: 'inset(0 0 0% 0 round 6px)' }} transition={{ duration: 1.3, delay: 0.1, ease: SUAVE }}>
-              <motion.img style={{ y: yFoto }} initial={{ scale: 1.3 }} animate={{ scale: 1 }} transition={{ duration: 2, delay: 0.1, ease: SUAVE }} src={img('salao-frente.webp')} alt="Fachada do Don La Vié no Sorocaba Shopping, com o letreiro e a bancada de espelhos redondos iluminados" width={960} height={682} fetchPriority="high" />
+              <motion.img style={{ y: yFoto }} initial={{ scale: 1.3 }} animate={{ scale: 1 }} transition={{ duration: 2, delay: 0.1, ease: SUAVE }} src={img('salao-frente.webp')} alt="Fachada do Don La Vie no Sorocaba Shopping, com o letreiro e a bancada de espelhos redondos iluminados" width={960} height={682} fetchPriority="high" />
             </motion.div>
             <motion.div className="colagem-pequena" style={{ y: yPeq }} initial={{ opacity: 0, rotate: 12, scale: 0.8 }} animate={{ opacity: 1, rotate: 4, scale: 1 }} transition={{ duration: 0.9, delay: 0.85, ease: SUAVE }} whileHover={{ rotate: 0, scale: 1.05 }}>
               <img src={img('salao-interior.webp')} alt="Interior do salão, com as estações de cabelo e os espelhos iluminados" width={425} height={680} />

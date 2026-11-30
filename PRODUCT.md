@@ -14,7 +14,7 @@ A barbearia existe e é atendida, mas o público masculino não é o foco da pá
 
 ## Product Purpose
 
-Página única do salão Don La Vié. Existe para transformar uma visita em um agendamento pelo WhatsApp. Sucesso é a visitante entender o que o salão faz, onde fica, quando abre, e tocar em "Agendar no WhatsApp".
+Página única do salão Don La Vie. Existe para transformar uma visita em um agendamento pelo WhatsApp. Sucesso é a visitante entender o que o salão faz, onde fica, quando abre, e tocar em "Agendar no WhatsApp".
 
 ## Positioning
 
@@ -38,7 +38,7 @@ Salão completo dentro do Sorocaba Shopping, com direção de visagismo de Don A
 
 ## Brand Commitments
 
-- Nome: Don La Vié (Espaço de Beleza).
+- Nome: Don La Vie (Visagismo).
 - Logo: `assets/img/logo.jpg` (preto com coroa e letras douradas).
 - Paleta: preto e dourado. Pedido explícito do dono durante o redesign (13/11/2026): "vamos manter as cores preto e dourado". Fontes, composição e estilo podem mudar.
 - Os textos atuais não são intocáveis: podem ser reescritos.

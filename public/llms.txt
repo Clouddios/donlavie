@@ -1,10 +1,10 @@
-# Don La Vié
+# Don La Vie
 
 > Salão de beleza no Sorocaba Shopping, em Sorocaba/SP, especializado em mega hair e visagismo. Atende também corte, coloração, barbearia, manicure, sobrancelhas, micropigmentação e perucas. O agendamento é feito pelo WhatsApp.
 
 ## Dados do salão
 
-- Nome: Don La Vié (Espaço de Beleza)
+- Nome: Don La Vie (Visagismo)
 - Endereço: Av. Dr. Afonso Vergueiro, 1700, Sorocaba Shopping, Centro, Sorocaba/SP, Brasil
 - Horário: segunda a sábado, das 10h às 22h. Fechado aos domingos.
 - WhatsApp e celular: (15) 98824-5917

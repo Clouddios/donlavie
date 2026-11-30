@@ -261,7 +261,7 @@ export function Contato() {
             <div><h3>Instagram</h3><ul>{contato.instagram.map(i => <li key={i.href}><a href={i.href} target="_blank" rel="noopener">{i.nome}</a></li>)}</ul></div>
           </Revela>
           <Revela className="mapa" atraso={0.1}>
-            <iframe src={contato.mapa} title="Localização do Don La Vié no Sorocaba Shopping" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <iframe src={contato.mapa} title="Localização do Don La Vie no Sorocaba Shopping" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           </Revela>
         </div>
       </div>
@@ -274,7 +274,7 @@ export function Fecho() {
   return (
     <section className="fecho" id="agendar">
       <div className="wrap">
-        <motion.img className="fecho-coroa" src={img('coroa.png')} alt="" width={264} height={139} loading="lazy" decoding="async"
+        <motion.img className="fecho-simbolo" src={img('simbolo-claro.png')} alt="" width={228} height={247} loading="lazy" decoding="async"
           initial={{ opacity: 0, y: 24, scale: 0.85 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease: SUAVE }} />
         <h2><Linhas linhas={['Vem.']} /></h2>
         <Revela atraso={0.2}><p>Seu horário começa numa mensagem. Sorocaba Shopping, de segunda a sábado, das 10h às 22h.</p></Revela>
@@ -288,9 +288,9 @@ export function Rodape() {
   return (
     <footer className="rodape">
       <div className="wrap rodape-in">
-        <img className="rodape-logo" src={img('logo-grande.png')} alt="Don La Vié, espaço de beleza" width={800} height={317} loading="lazy" decoding="async" />
+        <img className="rodape-logo" src={img('logo-claro.png')} alt="Don La Vie Visagismo" width={524} height={247} loading="lazy" decoding="async" />
         <div>{contato.instagram.slice(0, 2).map(i => <a key={i.href} href={i.href} target="_blank" rel="noopener">{i.nome}</a>)}</div>
-        <p>© 2026 Don La Vié · Sorocaba/SP</p>
+        <p>© 2026 Don La Vie · Sorocaba/SP</p>
       </div>
     </footer>
   );
