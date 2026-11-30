@@ -5,23 +5,31 @@ Site institucional do salão Don La Vié (Sorocaba Shopping, Sorocaba/SP).
 ## Estrutura
 
 ```
-DonLaVie/
-├── index.html          página única do site
-├── robots.txt          libera buscadores e assistentes de IA e aponta o sitemap
-├── sitemap.xml         lista a página para o Google
-├── llms.txt            resumo do salão em texto simples, para assistentes de IA
-├── css/
-│   └── style.css       todos os estilos
-├── js/
-│   └── main.js         menu mobile, espelhos que acendem, mensagem do WhatsApp, Instagram sob demanda
-└── assets/
-    └── img/
-        ├── logo.jpg           logo (nav, rodapé, favicon, apple-touch-icon)
-        ├── frente-salao.jpg   foto da fachada (seção hero, imagem de preview ao compartilhar)
-        └── interior-salao.jpg foto do interior (seção "O Salão")
+donlavie/
+├── index.html              HTML base: metadados, ícones, JSON-LD (o conteúdo vem do React)
+├── src/
+│   ├── data.ts             todos os textos, serviços, avaliações e contatos
+│   ├── components/         Topo (nav e abertura), Secoes (demais seções), ui (peças reutilizáveis)
+│   └── styles.css          todos os estilos, temas claro e escuro
+├── scripts/images.mjs      gera public/img a partir de assets/img (npm run images)
+├── assets/img/
+│   ├── marca/              logos originais (texto branco + coroa dourada, fundo transparente)
+│   ├── instagram/          fotos dos trabalhos, tiradas do Instagram
+│   ├── frente-salao.jpg    fachada (abertura e imagem de compartilhamento)
+│   └── interior-salao.jpg  interior do salão
+└── public/img/             imagens já otimizadas que o site usa (geradas pelo script)
 ```
 
-Site 100% estático — sem dependências, sem build, sem Node.js. Abre direto no navegador ou em qualquer hospedagem de arquivos estáticos.
+### Onde a marca aparece
+
+| Arquivo gerado | Origem | Uso |
+|---|---|---|
+| `logo-escuro.png` | `marca/logo-horizontal.png` com o texto na cor da tinta | menu, tema claro |
+| `logo-claro.png` | `marca/logo-horizontal.png` | menu, tema escuro |
+| `logo-grande.png` | `marca/logo-grande.png` | rodapé |
+| `coroa.png` | `marca/coroa.png` | fecho ("Vem.") |
+| `favicon.png`, `apple-touch-icon.png`, `icone-512.png` | coroa centralizada | aba do navegador, tela inicial do celular, logo no JSON-LD |
+| `share.jpg` | fachada escurecida + `marca/logo-grande.png` | prévia ao compartilhar no WhatsApp/Instagram |
 
 ## Rodando localmente
 

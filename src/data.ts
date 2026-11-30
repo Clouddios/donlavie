@@ -15,23 +15,30 @@ export const waLink = (servicos: string[] = []) => {
 export const listar = (nomes: string[]) =>
   nomes.length < 2 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
 
+// Cada área do salão vira uma linha que a visitante pode marcar para o WhatsApp.
+// `itens` detalha o que entra em cada área.
 export const servicos = [
-  { nome: 'Mega Hair', texto: 'Nó italiano, queratina, fita adesiva e ponto americano.' },
-  { nome: 'Visagismo', texto: 'Corte e cor pensados a partir do seu rosto, com Don Alexandre.' },
-  { nome: 'Cabelo e Cor', texto: 'Cortes, coloração, mechas e tratamentos capilares.' },
-  { nome: 'Barbearia', texto: 'Barba, corte masculino e acabamento.' },
-  { nome: 'Manicure e Estética', texto: 'Mãos, pés, sobrancelhas e micropigmentação.' },
-  { nome: 'Perucas e Manutenção', texto: 'Perucas sob medida e manutenção do seu mega hair.' },
+  { nome: 'Cabelo e Cor', texto: 'Corte feminino, coloração, mechas, luzes e tratamentos capilares.', itens: ['Corte', 'Coloração', 'Mechas e luzes', 'Tratamentos'] },
+  { nome: 'Visagismo', texto: 'Corte e cor pensados a partir do seu rosto, com direção de Don Alexandre.', itens: ['Consultoria', 'Corte', 'Cor'] },
+  { nome: 'Barbearia', texto: 'Corte masculino, barba e acabamento, no mesmo salão.', itens: ['Corte masculino', 'Barba', 'Acabamento'] },
+  { nome: 'Unhas', texto: 'Manicure e pedicure com as manicures da casa.', itens: ['Manicure', 'Pedicure'] },
+  { nome: 'Sobrancelhas e Estética', texto: 'Design de sobrancelhas e micropigmentação.', itens: ['Sobrancelhas', 'Micropigmentação'] },
+  { nome: 'Mega Hair', texto: 'Mega hair de fita adesiva, da avaliação à manutenção.', itens: ['Fita adesiva', 'Manutenção'] },
+  { nome: 'Perucas', texto: 'Perucas sob medida.', itens: ['Sob medida'] },
 ];
 
-// PROVISÓRIO: descrições gerais de cada técnica. O salão deve revisar e, se quiser,
-// acrescentar duração e intervalo de manutenção de cada método.
-export const metodos = [
-  { nome: 'Fita adesiva', foto: 'metodo-1.webp', texto: 'Faixas finas de cabelo coladas rente à raiz. Aplicação rápida e acabamento discreto, que acompanha o movimento do seu cabelo.', provisorio: true },
-  { nome: 'Nó italiano', foto: 'metodo-2.webp', texto: 'Mechas presas fio a fio com um nó de linha, sem cola e sem calor. Leve no dia a dia e fácil de ajustar na manutenção.', provisorio: true },
-  { nome: 'Queratina', foto: 'metodo-3.webp', texto: 'Mechas com ponta de queratina fixadas uma a uma. Liberdade para prender o cabelo e resultado muito natural.', provisorio: true },
-  { nome: 'Ponto americano', foto: 'metodo-4.webp', texto: 'Tela de cabelo costurada em uma base firme. Muito volume e comprimento em uma única aplicação.', provisorio: true },
-];
+// O salão trabalha só com mega hair de fita adesiva (confirmado pelo cliente em 30/11/2026).
+export const megaHair = {
+  foto: 'metodo-1.webp',
+  texto: 'Mega hair é o alongamento que soma comprimento e volume ao seu cabelo. No Don La Vié ele é aplicado com fita adesiva: faixas finas de cabelo presas rente à raiz, que ficam planas, leves e escondidas entre os fios.',
+  // PROVISÓRIO: descrição geral da técnica; o salão deve revisar.
+  pontos: [
+    { titulo: 'Avaliação', texto: 'Escolhemos juntos a cor, o comprimento e a quantidade de cabelo.' },
+    { titulo: 'Aplicação', texto: 'As faixas de fita são colocadas rente à raiz, sem calor e sem costura.' },
+    { titulo: 'Manutenção', texto: 'Conforme o seu cabelo cresce, as fitas são reposicionadas aqui no salão.' },
+  ],
+  provisorio: true,
+};
 
 export const trabalhos = [
   { foto: 'trabalho-1.webp', rotulo: 'Cor e corte', alt: 'Antes e depois: cabelo castanho com mechas, de frente' },
@@ -47,7 +54,7 @@ export const trabalhos = [
 export const don = {
   // PROVISÓRIO: frase e biografia montadas a partir das legendas do Instagram dele.
   frase: 'Todo cabelo começa pelo seu rosto.',
-  bio: 'Don Alexandre é dono do Don La Vié e o cabeleireiro principal da casa. Ele conduz cada atendimento pelo visagismo: olha o formato do rosto, o tom de pele e a sua rotina antes de decidir corte, cor e mega hair.',
+  bio: 'Don Alexandre é dono do Don La Vié e o cabeleireiro principal da casa. Ele conduz cada atendimento pelo visagismo: olha o formato do rosto, o tom de pele e a sua rotina antes de decidir corte e cor.',
   fatos: [
     { valor: '27 anos', texto: 'trabalhando com cor' },
     { valor: 'Visagista', texto: 'formado no método Claude Juillard' },
@@ -57,25 +64,42 @@ export const don = {
 };
 
 export const diferenciais = [
+  { titulo: 'Tudo num lugar só', texto: 'Cabelo, unhas e sobrancelhas na mesma visita, sem precisar de outro endereço.' },
   { titulo: 'Dentro do Sorocaba Shopping', texto: 'Fácil de chegar, com estacionamento e conforto.' },
   { titulo: 'Aberto até as 22h', texto: 'De segunda a sábado, das 10h às 22h. Dá para vir depois do trabalho.' },
-  { titulo: 'Direção de visagismo', texto: 'Cada atendimento parte do que valoriza o seu rosto, não de uma fórmula pronta.' },
 ];
 
-// Números tirados do perfil @don.megahairsorocaba em novembro de 2026.
+// Números do perfil do salão no Google Maps e do Instagram, conferidos em 30/11/2026.
 export const numeros = [
-  { valor: 27, sufixo: ' anos', texto: 'de Don Alexandre na coloração' },
-  { valor: 16, sufixo: ' mil', texto: 'pessoas acompanham o mega hair no Instagram' },
-  { valor: 700, prefixo: '+', texto: 'trabalhos publicados' },
+  { valor: 4.6, casas: 1, texto: 'nota no Google' },
+  { valor: 192, texto: 'avaliações de clientes no Google' },
+  { valor: 27, sufixo: ' anos', texto: 'de Don Alexandre trabalhando com cor' },
   { valor: 12, sufixo: 'h', texto: 'aberto por dia, seis dias por semana' },
 ];
 
+// Avaliações públicas do salão no Google Maps (trechos curtos), conferidas em 30/11/2026.
+// PROVISÓRIO: o salão deve aprovar os trechos antes de publicar.
+export const google = {
+  nota: 4.6,
+  total: 192,
+  link: 'https://www.google.com/maps/search/Don+La+Vie+Sorocaba+Shopping',
+  avaliacoes: [
+    { nome: 'Ana P.', texto: 'Muitas opções de cuidados para homens e mulheres: corte de cabelo, coloração, manicure.' },
+    { nome: 'Michele C.', texto: 'Atendimento impecável. Manicures (todas) são ótimas. Preço justo.' },
+    { nome: 'Maria Priscilla S.', texto: 'Há 15 anos que Mariane cuida de meus cabelos!' },
+    { nome: 'Jaqueline H.', texto: 'Recepcionistas simpáticas. Pontualidade. Atendimento perfeito.' },
+    { nome: 'Ariane B.', texto: 'Faço minhas mechas e a manutenção do meu mega hair.' },
+    { nome: 'Vivika', texto: 'Cliente desde a inauguração. Todos os profissionais são excelentes.' },
+  ],
+  provisorio: true,
+};
+
 // PROVISÓRIO: respostas genéricas. O salão deve confirmar cada uma.
 export const duvidas = [
-  { p: 'Preciso passar por uma avaliação antes do mega hair?', r: 'Sim. Toda aplicação começa com uma conversa de visagismo, para escolher o método, a cor e o comprimento que combinam com você.', provisorio: true },
-  { p: 'Quanto custa?', r: 'O valor depende do método, do comprimento e da quantidade de cabelo. Passamos o orçamento pelo WhatsApp depois da avaliação.', provisorio: true },
-  { p: 'Qual método de mega hair é o melhor?', r: 'Depende do seu cabelo e da sua rotina. Trabalhamos com fita adesiva, nó italiano, queratina e ponto americano, e indicamos o mais adequado na avaliação.', provisorio: true },
-  { p: 'Vocês fazem a manutenção?', r: 'Sim. Fazemos a manutenção do mega hair aplicado aqui e também perucas sob medida.' },
+  { p: 'Quanto custa?', r: 'O valor depende do serviço e do seu cabelo. Mande uma mensagem pelo WhatsApp com o que você quer fazer e passamos o orçamento.', provisorio: true },
+  { p: 'Preciso de avaliação antes de mudar o cabelo?', r: 'Para corte, cor e mega hair, começamos com uma conversa de visagismo, para escolher o que combina com o seu rosto e a sua rotina.', provisorio: true },
+  { p: 'Como é feito o mega hair?', r: 'Com fita adesiva: faixas finas de cabelo presas rente à raiz, sem calor. A avaliação, a aplicação e a manutenção são feitas aqui no salão.' },
+  { p: 'Vocês atendem homens?', r: 'Sim. A barbearia do salão faz corte masculino, barba e acabamento.' },
   { p: 'Como eu agendo?', r: 'Pelo WhatsApp (15) 98824-5917. Você pode marcar os serviços nesta página e a mensagem já sai preenchida.' },
 ];
 

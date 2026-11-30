@@ -1,7 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { PedidoProvider } from './pedido';
-import { Faixa, Hero, Nav } from './components/Topo';
-import { BarraWa, Contato, Don, Duvidas, Fecho, Metodos, Rodape, Salao, Servicos, Trabalhos } from './components/Secoes';
+import { Hero, Nav } from './components/Topo';
+import { Avaliacoes, BarraWa, Contato, Don, Duvidas, Fecho, MegaHair, Rodape, Salao, Servicos, Trabalhos } from './components/Secoes';
 
 export default function App() {
   return (
@@ -12,12 +12,12 @@ export default function App() {
         <Nav />
         <main id="main">
           <Hero />
-          <Faixa />
-          <Servicos />
-          <Metodos />
-          <Trabalhos />
-          <Don />
           <Salao />
+          <Servicos />
+          <Trabalhos />
+          <MegaHair />
+          <Don />
+          <Avaliacoes />
           <Duvidas />
           <Contato />
           <Fecho />

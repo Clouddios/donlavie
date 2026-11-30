@@ -18,7 +18,7 @@ Página única do salão Don La Vié. Existe para transformar uma visita em um a
 
 ## Positioning
 
-Salão completo dentro do Sorocaba Shopping, com direção de visagismo de Don Alexandre: corte e cor são decididos a partir do rosto e do estilo de vida da cliente. Especialidade em mega hair (nó italiano, queratina, fita, ponto americano) e na manutenção.
+Salão completo dentro do Sorocaba Shopping, com direção de visagismo de Don Alexandre: corte e cor são decididos a partir do rosto e do estilo de vida da cliente. O mega hair aparece como um dos serviços, não como o foco da página, e é só de fita adesiva (aplicação e manutenção).
 
 ## Operating Context
 
@@ -31,7 +31,7 @@ Salão completo dentro do Sorocaba Shopping, com direção de visagismo de Don A
 ## Capabilities and Constraints
 
 - Site 100% estático: HTML, CSS e JS sem build, sem dependências. Publicado no GitHub Pages (`clouddios.github.io/donlavie`), domínio definitivo ainda não definido.
-- Serviços: mega hair, visagismo, cabelo e cor, barbearia, manicure e estética (mãos, pés, sobrancelhas), perucas sob medida e manutenção. A faixa de serviços também cita micropigmentação.
+- Serviços: mega hair, visagismo, cabelo e cor, barbearia, manicure e estética (mãos, pés, sobrancelhas), perucas sob medida. A faixa de serviços também cita micropigmentação.
 - Vitrine do Instagram usa o embed oficial gratuito (sem API); os posts são trocados à mão.
 - SEO e leitura por IA são requisitos: JSON-LD `HairSalon`, `robots.txt`, `sitemap.xml`, `llms.txt`. Os dados do salão precisam ser idênticos nesses lugares e no texto visível.
 - Não decidido: domínio final.

@@ -41,18 +41,56 @@ export function Linhas({ linhas, atraso = 0, aoCarregar = false }: { linhas: Rea
   );
 }
 
-/** Número que conta até o valor quando entra na tela. */
-export function Contagem({ valor, prefixo = '', sufixo = '' }: { valor: number; prefixo?: string; sufixo?: string }) {
+/** Número que conta até o valor quando entra na tela. `casas` liga as decimais (4,6). */
+export function Contagem({ valor, prefixo = '', sufixo = '', casas = 0 }: { valor: number; prefixo?: string; sufixo?: string; casas?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const naTela = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
   const [n, setN] = useState(valor); // sem JavaScript (e no HTML pronto) aparece o número final
   useEffect(() => {
     if (!naTela) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const c = animate(0, valor, { duration: 1.4, ease: 'easeOut', onUpdate: v => setN(Math.round(v)) });
+    const c = animate(0, valor, { duration: 1.6, ease: 'easeOut', onUpdate: v => setN(v) });
     return () => c.stop();
   }, [naTela, valor]);
-  return <span ref={ref} className="contagem">{prefixo}{n}{sufixo}</span>;
+  const texto = n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  return <span ref={ref} className="contagem">{prefixo}{texto}{sufixo}</span>;
+}
+
+/** Cinco estrelas que se preenchem até a nota, uma de cada vez. */
+export function Estrelas({ nota, tamanho = 18 }: { nota: number; tamanho?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const naTela = useInView(ref, { once: true });
+  return (
+    <span ref={ref} className="estrelas" role="img" aria-label={`Nota ${nota.toLocaleString('pt-BR')} de 5`}>
+      {[0, 1, 2, 3, 4].map(i => {
+        const cheio = Math.max(0, Math.min(1, nota - i));
+        return (
+          <span key={i} className="estrela" style={{ width: tamanho, height: tamanho }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3 6.1 20.5l1.3-6.5L2.5 9.4l6.6-.8z" /></svg>
+            <motion.span className="estrela-cheia" initial={{ width: '0%' }} animate={naTela ? { width: `${cheio * 100}%` } : undefined} transition={{ duration: 0.5, delay: 0.25 + i * 0.12, ease: SUAVE }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: tamanho, height: tamanho }}><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3 6.1 20.5l1.3-6.5L2.5 9.4l6.6-.8z" /></svg>
+            </motion.span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Foto que se abre de baixo para cima e se acomoda quando entra na tela. */
+export function FotoRevela({ src, alt, className, largura, altura }: { src: string; alt: string; className?: string; largura?: number; altura?: number }) {
+  return (
+    <motion.div
+      className={`foto-revela ${className ?? ''}`}
+      initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+      viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+      transition={{ duration: 1.2, ease: SUAVE }}
+    >
+      <motion.img src={src} alt={alt} width={largura} height={altura} loading="lazy" decoding="async"
+        initial={{ scale: 1.25 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: '0px 0px -15% 0px' }} transition={{ duration: 1.6, ease: SUAVE }} />
+    </motion.div>
+  );
 }
 
 /** Botão que é puxado de leve pelo cursor. */

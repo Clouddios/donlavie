@@ -34,6 +34,43 @@ for (const [src, nome, largura, corte] of lista) {
   const info = await img.resize({ width: largura, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`${out}${nome}.webp`);
   console.log(`${nome}.webp  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)} KB`);
 }
-// Imagem de compartilhamento (WhatsApp, Instagram): precisa ser jpg.
-await sharp(IG + 'DdwTnFsFulV_1.jpg').resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 82 }).toFile(out + 'share.jpg');
+
+
+// ---------- Marca ----------
+// Os arquivos originais (texto branco + coroa dourada, fundo transparente) ficam em assets/img/marca.
+// Para o tema claro geramos uma versão com o texto na cor da tinta; a coroa dourada fica igual.
+const M = 'assets/img/marca/';
+const TINTA = [27, 21, 18];
+async function tingir(src, dest, largura) {
+  const { data, info } = await sharp(src).resize({ width: largura, withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    if (sat < 40) { data[i] = TINTA[0]; data[i + 1] = TINTA[1]; data[i + 2] = TINTA[2]; } // branco/cinza vira tinta
+  }
+  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(dest);
+  console.log(dest);
+}
+await sharp(M + 'logo-horizontal.png').png({ compressionLevel: 9 }).toFile(out + 'logo-claro.png');
+await tingir(M + 'logo-horizontal.png', out + 'logo-escuro.png');
+await sharp(M + 'logo-grande.png').resize({ width: 800 }).png({ compressionLevel: 9 }).toFile(out + 'logo-grande.png');
+await sharp(M + 'coroa.png').png({ compressionLevel: 9 }).toFile(out + 'coroa.png');
+// Ícones: a coroa dourada centralizada. Na aba fica transparente; no celular, sobre o fundo escuro do site.
+async function icone(lado, dest, fundo) {
+  const miolo = Math.round(lado * 0.8), borda = Math.round((lado - miolo) / 2);
+  let img = sharp(await sharp(M + 'coroa.png').resize(miolo, miolo, { fit: 'contain', background: '#0000' }).png().toBuffer())
+    .extend({ top: borda, bottom: lado - miolo - borda, left: borda, right: lado - miolo - borda, background: '#0000' });
+  if (fundo) img = sharp(await img.png().toBuffer()).flatten({ background: fundo });
+  await img.png({ compressionLevel: 9 }).toFile(dest);
+}
+await icone(64, out + 'favicon.png');
+await icone(180, out + 'apple-touch-icon.png', '#15100E');
+await icone(512, out + 'icone-512.png', '#15100E');
+console.log('ícones prontos');
+
+// Imagem de compartilhamento (WhatsApp, Instagram): a fachada escurecida com a logo por cima. Precisa ser jpg.
+const fundoShare = await sharp('assets/img/frente-salao.jpg').resize(1200, 630, { fit: 'cover', position: 'centre' })
+  .composite([{ input: Buffer.from('<svg width="1200" height="630"><rect width="1200" height="630" fill="#15100E" fill-opacity=".72"/></svg>') }]).toBuffer();
+const logoShare = await sharp(M + 'logo-grande.png').resize({ width: 720 }).toBuffer();
+await sharp(fundoShare).composite([{ input: logoShare, gravity: 'centre' }]).jpeg({ quality: 84 }).toFile(out + 'share.jpg');
 console.log('share.jpg 1200x630');
