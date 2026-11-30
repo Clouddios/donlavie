@@ -77,21 +77,16 @@ Teste manualmente redimensionando a janela do navegador ou usando o modo de disp
 
 ## Deploy
 
-Por ser um site estático, pode ser publicado em qualquer serviço de hospedagem de arquivos, por exemplo:
+O mesmo código publica em dois lugares, sem mudar nada entre um e outro.
 
-- **Netlify / Vercel:** arraste a pasta do projeto ou conecte um repositório Git — nenhum comando de build é necessário (deixe o campo de build vazio).
-- **GitHub Pages:** Settings → Pages → Source: "Deploy from a branch" → Branch: `main` / `(root)` → Save. Fica disponível em `https://<usuário>.github.io/<repositório>/` depois de ~1 minuto. Bom para mostrar o link para o cliente antes de ter um domínio próprio — não é pensado como endereço final (é preciso repositório público no plano gratuito).
+- **GitHub Pages** (`https://clouddios.github.io/donlavie/`): o workflow `.github/workflows/deploy.yml` publica a cada push na `main`.
+- **Vercel:** em vercel.com → *Add New… → Project* → importe o repositório `Clouddios/donlavie`. O Vercel reconhece o Vite sozinho (build `npm run build`, saída `dist`); não precisa mudar nenhum campo nem criar variável. A cada push na `main` ele publica de novo, e cada branch ganha um link de prévia.
 
-Nenhuma variável de ambiente ou configuração de servidor é necessária.
+Como o build se adapta: no Vercel existe a variável `VERCEL=1`, e aí o site passa a morar na raiz (`base: '/'` em `vite.config.ts`). Depois do build, `scripts/prerender.mjs` troca o endereço do GitHub Pages pelo endereço de produção do projeto no Vercel em `index.html` (canonical, prévia de link, JSON-LD), `sitemap.xml`, `robots.txt` e `llms.txt`.
 
-### ⚠️ Pendência ao trocar de domínio
+### Domínio próprio
 
-O `index.html` tem 3 ocorrências da URL de preview/SEO (tags `og:image`, `og:url` e no JSON-LD) — hoje apontando para `https://clouddios.github.io/donlavie` (GitHub Pages). Quando o site for para o domínio definitivo, busque e substitua essa URL — sem isso, o preview do link ao compartilhar no WhatsApp/Instagram não mostra a foto corretamente, e o Google não consegue confirmar a imagem do negócio.
-
-```bash
-# exemplo, trocando pelo domínio real:
-sed -i 's#https://clouddios.github.io/donlavie#https://www.donlavie.com.br#g' index.html
-```
+No Vercel: *Settings → Domains* → adicione o domínio. Depois crie a variável de ambiente `SITE_URL` com o endereço completo (ex.: `https://www.donlavie.com.br`) e publique de novo, para a prévia de link e o Google usarem o domínio certo.
 
 ## SEO e compartilhamento
 
